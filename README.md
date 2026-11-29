@@ -6,8 +6,10 @@ and role-based user access management.
 
 - **UI (this repository):** React 19 + TypeScript + Vite. Charts: Recharts. Tests: Playwright.
 - **API:** Django 5.2 + Django REST Framework, JWT authentication, raw-SQL repositories.
-  Repository: `<API repository URL>` · setup: [API README](<API repository URL>#readme)
-- **Hosted:** UI `<hosted UI URL>` · API `<hosted API URL>` · login `<hosted UI URL>/login`
+  Repository: https://github.com/rushi1808-londhe/wms-api · setup: [API README](https://github.com/rushi1808-londhe/wms-api#readme)
+- **Hosted:** UI https://wms-ui-eta.vercel.app · API https://wms-api-znir.onrender.com (health: `/health/`) ·
+  login https://wms-ui-eta.vercel.app/login
+- **Hosting:** UI on Vercel, API on Render (free plan, Ohio), PostgreSQL on Neon (us-east-2).
 - **Design and decisions:** [DESIGN.md](DESIGN.md) · **AI usage:** [AI_USAGE.md](AI_USAGE.md)
 
 ## Demo accounts
@@ -89,6 +91,8 @@ them afterwards, so the suite can be repeated. Unloaded test pallets stay in his
 Python 3.12):** `npm test` → **5 passed, 0 failed, 0 skipped**, exit code 0; the JSON report agreed. A second run
 against the same database also passed 5/5 and left no test pallet stored.
 
+**Hosted run (2026-11-29, against the URLs above, hosted demo accounts):** `npm test` → **5 passed**.
+
 API tests in the same session: `python manage.py test iam warehouse` → 64 passed on PostgreSQL 18; 63 passed +
 1 skipped (the PostgreSQL-only race test) on SQLite.
 
@@ -97,4 +101,5 @@ API tests in the same session: `python manage.py test iam warehouse` → 64 pass
 - The shuttle is read-only (status and battery come from the database); no hardware or movement simulation, as allowed.
 - The map polls every 3 seconds; there is no push channel.
 - Login is rate-limited to 30 attempts per minute per IP.
-- Hosted free tiers may sleep; the first request after idle can be slow.
+- The hosted API (Render free plan) sleeps after 15 minutes idle; the first request then takes up to about a minute,
+  and each login takes about 2 s (password hashing on a small CPU).
