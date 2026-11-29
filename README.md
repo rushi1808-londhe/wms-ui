@@ -6,7 +6,8 @@ and role-based user access management.
 
 - **UI (this repository):** React 19 + TypeScript + Vite. Charts: Recharts. Tests: Playwright.
 - **API:** Django 5.2 + Django REST Framework, JWT authentication, raw-SQL repositories.
-  Repository: https://github.com/rushi1808-londhe/wms-api · setup: [API README](https://github.com/rushi1808-londhe/wms-api#readme)
+  Repository: https://github.com/rushi1808-londhe/wms-api (submitted commit `c2089cb839a6dc596ec82cc3bcb4f7fd519dc5a9`) ·
+  setup: [API README at that commit](https://github.com/rushi1808-londhe/wms-api/blob/c2089cb839a6dc596ec82cc3bcb4f7fd519dc5a9/README.md)
 - **Hosted:** UI https://wms-ui-eta.vercel.app · API https://wms-api-znir.onrender.com (health: `/health/`) ·
   login https://wms-ui-eta.vercel.app/login
 - **Hosting:** UI on Vercel, API on Render (free plan, Ohio), PostgreSQL on Neon (us-east-2).
@@ -31,7 +32,7 @@ Hosted passwords are submitted separately and are not stored in either repositor
 
 ## Run locally
 
-Start the API first (full instructions in the API README):
+Start the API first (full instructions in the [API README](https://github.com/rushi1808-londhe/wms-api/blob/c2089cb839a6dc596ec82cc3bcb4f7fd519dc5a9/README.md)):
 
 ```bash
 # in the API repository
@@ -93,7 +94,7 @@ against the same database also passed 5/5 and left no test pallet stored.
 
 **Hosted run (2026-11-29, against the URLs above, hosted demo accounts):** `npm test` → **5 passed**.
 
-API tests in the same session: `python manage.py test iam warehouse` → 64 passed on PostgreSQL 18; 63 passed +
+API tests in the same session: `python manage.py test iam warehouse` → 66 passed on PostgreSQL 18; 65 passed +
 1 skipped (the PostgreSQL-only race test) on SQLite.
 
 ## Known limitations
