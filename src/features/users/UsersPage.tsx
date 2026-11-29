@@ -52,7 +52,7 @@ export function UsersPage() {
       <section className="card">
         <div className="toolbar" role="search">
           <label className="visually-hidden" htmlFor="user-search">Search users</label>
-          <input id="user-search" type="search" placeholder="Search name, username or email" value={search}
+          <input id="user-search" type="search" maxLength={100} placeholder="Search name, username or email" value={search}
             onChange={(e) => filter(setSearch)(e.target.value)} />
           <label className="visually-hidden" htmlFor="user-status">Status</label>
           <select id="user-status" value={status} onChange={(e) => filter(setStatus)(e.target.value as typeof status)}>

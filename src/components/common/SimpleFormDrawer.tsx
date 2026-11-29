@@ -3,6 +3,7 @@ import { useFormErrors } from '../../hooks/useFormErrors';
 import { Modal } from './Modal';
 import { Field } from './Field';
 import { useToast } from './Toast';
+import { RULES, check } from '../../utils/validation';
 
 export interface CodeNameValues { code: string; name: string; description: string }
 
@@ -12,6 +13,7 @@ interface Props {
   initial: CodeNameValues | null; // null = create
   codePattern: RegExp;
   codeHint: string;
+  codeMax?: number;
   extra?: ReactNode;
   onClose: () => void;
   onSave: (values: CodeNameValues) => Promise<unknown>;
@@ -19,7 +21,7 @@ interface Props {
 }
 
 /** Create/edit form for code + name + description records (roles, modules, permissions). Code is fixed after creation. */
-export function SimpleFormDrawer({ open, title, initial, codePattern, codeHint, extra, onClose, onSave, onSaved }: Props) {
+export function SimpleFormDrawer({ open, title, initial, codePattern, codeHint, codeMax = 50, extra, onClose, onSave, onSaved }: Props) {
   const notify = useToast();
   const errors = useFormErrors();
   const [values, setValues] = useState<CodeNameValues>({ code: '', name: '', description: '' });
@@ -37,7 +39,10 @@ export function SimpleFormDrawer({ open, title, initial, codePattern, codeHint, 
   const save = async () => {
     const found: Record<string, string> = {};
     if (!editing && !codePattern.test(values.code)) found.code = codeHint;
-    if (!values.name.trim()) found.name = 'Name is required.';
+    const nameError = values.name.trim() ? check(RULES.displayName, values.name) : 'Name is required.';
+    if (nameError) found.name = nameError;
+    const descriptionError = check(RULES.description, values.description);
+    if (descriptionError) found.description = descriptionError;
     errors.setFields(found);
     if (Object.keys(found).length) return;
     setSaving(true);
@@ -58,14 +63,14 @@ export function SimpleFormDrawer({ open, title, initial, codePattern, codeHint, 
       <div className="form">
         {errors.form && <div className="form-error" role="alert">{errors.form}</div>}
         {extra}
-        <Field label="Code" value={values.code} readOnly={editing} required autoComplete="off" className="code"
+        <Field label="Code" value={values.code} readOnly={editing} required maxLength={codeMax} autoComplete="off" className="code"
           onChange={(e) => setValues((v) => ({ ...v, code: e.target.value }))}
           error={errors.fields.code} hint={editing ? 'Codes cannot be changed.' : codeHint} />
-        <Field label="Name" value={values.name} required error={errors.fields.name}
+        <Field label="Name" value={values.name} required maxLength={RULES.displayName.max} error={errors.fields.name}
           onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))} />
         <div className="field">
           <label htmlFor={descId}>Description</label>
-          <textarea id={descId} value={values.description} maxLength={255}
+          <textarea id={descId} value={values.description} maxLength={RULES.description.max}
             onChange={(e) => setValues((v) => ({ ...v, description: e.target.value }))} />
           {errors.fields.description && <span className="error">{errors.fields.description}</span>}
         </div>

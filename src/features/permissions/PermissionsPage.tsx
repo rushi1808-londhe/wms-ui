@@ -61,7 +61,7 @@ export function PermissionsPage() {
       <section className="card">
         <div className="toolbar" role="search">
           <label className="visually-hidden" htmlFor="perm-search">Search permissions</label>
-          <input id="perm-search" type="search" placeholder="Search name or code" value={search}
+          <input id="perm-search" type="search" maxLength={100} placeholder="Search name or code" value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
           {(modules.data?.length ?? 0) > 0 && (
             <>
@@ -107,7 +107,7 @@ export function PermissionsPage() {
           {permissions.data && <Pagination page={page} pageSize={PAGE_SIZE} count={permissions.data.count} onPage={setPage} />}
         </DataState>
       </section>
-      <SimpleFormDrawer open={editing !== undefined} title={editing ? `Edit ${editing.code}` : 'Create permission'}
+      <SimpleFormDrawer open={editing !== undefined} title={editing ? `Edit ${editing.code}` : 'Create permission'} codeMax={100}
         initial={editing ?? null} codePattern={PERMISSION_CODE} codeHint="Form module.action in lower case, e.g. pallet.move."
         extra={moduleSelect} onClose={() => setEditing(undefined)}
         onSave={(v) => {

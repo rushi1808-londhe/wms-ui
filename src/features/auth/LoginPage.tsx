@@ -55,10 +55,10 @@ export function LoginPage() {
           <h1>Sign in</h1>
           <p className="intro">Enter your username and password.</p>
           <label htmlFor="username">Username</label>
-          <input id="username" autoComplete="username" placeholder="Enter username" required
+          <input id="username" maxLength={150} autoComplete="username" placeholder="Enter username" required
             value={username} onChange={(e) => setUsername(e.target.value)} disabled={busy} />
           <label htmlFor="password">Password</label>
-          <input id="password" type="password" autoComplete="current-password" placeholder="Enter password" required
+          <input id="password" maxLength={128} type="password" autoComplete="current-password" placeholder="Enter password" required
             value={password} onChange={(e) => setPassword(e.target.value)} disabled={busy} />
           {error && <div className="form-error" role="alert">{error}</div>}
           <button type="submit" className="btn btn-primary btn-login" disabled={busy}>

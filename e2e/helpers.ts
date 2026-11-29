@@ -56,3 +56,6 @@ export async function cleanup(request: APIRequestContext) {
     }
   }
 }
+/** 16-digit barcode, unique per call (barcodes must be 8–18 digits). */
+let barcodeSeq = 0
+export const uniqueBarcode = () => `${Date.now()}${String(barcodeSeq++ % 1000).padStart(3, '0')}`

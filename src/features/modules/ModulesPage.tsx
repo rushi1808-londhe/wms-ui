@@ -44,7 +44,7 @@ export function ModulesPage() {
       <section className="card">
         <div className="toolbar" role="search">
           <label className="visually-hidden" htmlFor="module-search">Search modules</label>
-          <input id="module-search" type="search" placeholder="Search name or code" value={search}
+          <input id="module-search" type="search" maxLength={100} placeholder="Search name or code" value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
           <label className="visually-hidden" htmlFor="module-status">Status</label>
           <select id="module-status" value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }}>

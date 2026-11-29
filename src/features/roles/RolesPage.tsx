@@ -51,7 +51,7 @@ export function RolesPage() {
       <section className="card">
         <div className="toolbar" role="search">
           <label className="visually-hidden" htmlFor="role-search">Search roles</label>
-          <input id="role-search" type="search" placeholder="Search name or code" value={search} onChange={(e) => filter(setSearch)(e.target.value)} />
+          <input id="role-search" type="search" maxLength={100} placeholder="Search name or code" value={search} onChange={(e) => filter(setSearch)(e.target.value)} />
           <label className="visually-hidden" htmlFor="role-status">Status</label>
           <select id="role-status" value={status} onChange={(e) => filter(setStatus)(e.target.value)}>
             <option value="">All statuses</option><option value="true">Active</option><option value="false">Inactive</option>

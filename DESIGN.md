@@ -85,8 +85,13 @@ free cells. Real loads and unloads made afterwards appear in the chart immediate
 
 ## 7. Assumptions
 
-- Quantity is a whole number of units per pallet. Pallet number, barcode and item name are free text (trimmed,
-  max 50/64/120 chars).
+- Quantity is a whole number of units per pallet (1–1,000,000).
+- **Pallet number:** 3–30 letters, digits or hyphens, stored upper-case (e.g. `PLT-261129-01`), so `plt-1` and
+  `PLT-1` count as the same pallet. **Barcode:** 8–18 digits, covering EAN-8, UPC-A, EAN-13, GTIN-14 and SSCC-18;
+  the check digit is not verified. **Item name:** up to 120 letters, digits, spaces and `. , & ( ) / ' % + -`.
+- Other inputs: usernames 3–30 of `A–Z a–z 0–9 @ . + - _`; person names up to 50 letters, spaces, `' . -`;
+  role/module/permission names up to 100 characters; descriptions up to 255, without `< >` or control characters.
+  The UI applies the same limits (`src/utils/validation.ts`), but the API serializers are the real check.
 - One shuttle is seeded; its status and battery are read-only data, as the brief allows.
 - "Remove user access" = deactivate (keeps history and audit columns intact).
 - Capacity alert at ≥ 90% occupancy (unrounded); "near capacity" from 75%.

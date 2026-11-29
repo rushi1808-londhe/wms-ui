@@ -8,11 +8,11 @@ import { useAuth } from '../auth/AuthContext';
 import { listActiveRoles } from '../roles/rolesApi';
 import { RolePicker } from './RolePicker';
 import { createUser, updateUser } from './usersApi';
+import { RULES, check } from '../../utils/validation';
 
 interface Props { open: boolean; user: User | null; onClose: () => void; onSaved: () => void }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const USERNAME = /^[\w.@+-]+$/;
 
 export function UserFormDrawer({ open, user, onClose, onSaved }: Props) {
   const { can, user: me } = useAuth();
@@ -43,8 +43,9 @@ export function UserFormDrawer({ open, user, onClose, onSaved }: Props) {
 
   const validate = () => {
     const found: Record<string, string> = {};
-    if (!editing && !USERNAME.test(form.username)) found.username = 'Use letters, digits and @ . + - _ only.';
-    if (!EMAIL.test(form.email)) found.email = 'Enter a valid email address.';
+    if (!editing && !RULES.username.pattern.test(form.username)) found.username = RULES.username.message;
+    if (!EMAIL.test(form.email) || form.email.length > RULES.email.max) found.email = 'Enter a valid email address.';
+    (['first_name', 'last_name'] as const).forEach((k) => { const m = check(RULES.personName, form[k]); if (m) found[k] = m; });
     if (!editing && form.password.length < 8) found.password = 'At least 8 characters.';
     if (editing && form.password && form.password.length < 8) found.password = 'At least 8 characters.';
     errors.setFields(found);
@@ -78,13 +79,13 @@ export function UserFormDrawer({ open, user, onClose, onSaved }: Props) {
       onSubmit={save} submitting={saving} submitLabel={editing ? 'Save changes' : 'Create user'}>
       <div className="form">
         {errors.form && <div className="form-error" role="alert">{errors.form}</div>}
-        <Field label="Username" value={form.username} onChange={set('username')} readOnly={editing}
+        <Field label="Username" value={form.username} onChange={set('username')} readOnly={editing} maxLength={RULES.username.max}
           required autoComplete="off" error={errors.fields.username}
           hint={editing ? 'Usernames cannot be changed.' : undefined} />
-        <Field label="Email" type="email" value={form.email} onChange={set('email')} required error={errors.fields.email} />
-        <Field label="First name" value={form.first_name} onChange={set('first_name')} error={errors.fields.first_name} />
-        <Field label="Last name" value={form.last_name} onChange={set('last_name')} error={errors.fields.last_name} />
-        <Field label={editing ? 'New password' : 'Password'} type="password" value={form.password}
+        <Field label="Email" type="email" maxLength={RULES.email.max} value={form.email} onChange={set('email')} required error={errors.fields.email} />
+        <Field label="First name" maxLength={RULES.personName.max} value={form.first_name} onChange={set('first_name')} error={errors.fields.first_name} />
+        <Field label="Last name" maxLength={RULES.personName.max} value={form.last_name} onChange={set('last_name')} error={errors.fields.last_name} />
+        <Field label={editing ? 'New password' : 'Password'} type="password" maxLength={RULES.password.max} value={form.password}
           onChange={set('password')} autoComplete="new-password" required={!editing} error={errors.fields.password}
           hint={editing ? 'Leave blank to keep the current password.' : 'At least 8 characters, not too common.'} />
         {canAssign && (

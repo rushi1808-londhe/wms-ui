@@ -186,7 +186,8 @@ dialog[open] { animation: modal-in .18s ease-out; }
 @media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
 .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, #fff, var(--surface)); }
 .modal-head h2 { font-size: 18px; font-weight: 500; }
-.modal-body { padding: 24px; overflow-y: auto; flex: 1; }
+/* auto basis, not flex:1 — Safari collapses a 0% basis to nothing inside a dialog with no fixed height */
+.modal-body { padding: 24px; overflow-y: auto; flex: 1 1 auto; min-height: 0; }
 .modal-foot { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 8px; background: var(--surface); }
 dialog.confirm { margin: auto; width: min(420px, calc(100vw - 32px)); border-radius: var(--r-card); padding: 24px; }
 dialog.confirm h2 { font-size: 18px; font-weight: 500; margin-bottom: 8px; }

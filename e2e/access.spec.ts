@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { API, auth, cells, cleanup, login, token, uniqueId } from './helpers'
+import { API, auth, cells, cleanup, login, token, uniqueBarcode, uniqueId } from './helpers'
 
 test.afterEach(async ({ request }) => cleanup(request))
 
@@ -8,8 +8,9 @@ test('auditor sees no load/unload controls and the API refuses the call', async 
   const free = (await cells(request, tech)).find((c) => c.status === 'free')
   test.skip(!free, 'warehouse is full')
   const number = uniqueId('E2E')
+  const barcode = uniqueBarcode()
   await request.post(`${API}/pallets/load/`, {
-    headers: auth(tech), data: { pallet_number: number, barcode: number, item_name: 'Audit', quantity: 1, location_code: free!.code },
+    headers: auth(tech), data: { pallet_number: number, barcode, item_name: 'Audit', quantity: 1, location_code: free!.code },
   })
 
   await login(page, 'AUDITOR')
@@ -20,7 +21,7 @@ test('auditor sees no load/unload controls and the API refuses the call', async 
 
   const auditor = await token(request, 'AUDITOR')
   const load = await request.post(`${API}/pallets/load/`, {
-    headers: auth(auditor), data: { pallet_number: uniqueId('E2E'), barcode: uniqueId('E2E'), item_name: 'x', quantity: 1, location_code: 'E5' },
+    headers: auth(auditor), data: { pallet_number: uniqueId('E2E'), barcode: uniqueBarcode(), item_name: 'x', quantity: 1, location_code: 'E5' },
   })
   expect(load.status()).toBe(403)
   const pallet = (await cells(request, tech)).find((c) => c.code === free!.code)!.pallet!
@@ -46,8 +47,9 @@ test('a second session sees a change within 5 seconds', async ({ browser, reques
   await expect(watcher.getByRole('button', { name: `${free!.code}, Free` })).toBeVisible()
 
   const number = uniqueId('E2E')
+  const barcode = uniqueBarcode()
   await request.post(`${API}/pallets/load/`, {
-    headers: auth(tech), data: { pallet_number: number, barcode: number, item_name: 'Live', quantity: 1, location_code: free!.code },
+    headers: auth(tech), data: { pallet_number: number, barcode, item_name: 'Live', quantity: 1, location_code: free!.code },
   })
   await expect(watcher.getByRole('button', { name: new RegExp(`^${free!.code}, Occupied`) })).toBeVisible({ timeout: 5000 })
 })

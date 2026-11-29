@@ -42,7 +42,7 @@ export function DashboardPage() {
         <div className="card-head"><div><h2>Pallets</h2><p className="card-sub">Search every pallet, stored or unloaded</p></div></div>
         <div className="toolbar" role="search">
           <label className="visually-hidden" htmlFor="pallet-search">Search pallets</label>
-          <input id="pallet-search" type="search" placeholder="Search pallet, barcode, item or location" value={search}
+          <input id="pallet-search" type="search" maxLength={100} placeholder="Search pallet, barcode, item or location" value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }} />
           <label className="visually-hidden" htmlFor="pallet-status">Status</label>
           <select id="pallet-status" value={status} onChange={(e) => { setStatus(e.target.value as typeof status); setPage(1); }}>
